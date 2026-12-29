@@ -14,8 +14,10 @@ Each review runs once, with a second round only when needed.
 ## Install
 
 ```bash
-git clone https://github.com/tingtmu/labloop ~/.claude/skills/labloop
+npx skills add tingtmu/labloop -g -a claude-code
 ```
+
+Use `-p` instead of `-g` to install it in the current project only. To update later: `npx skills update labloop -g`.
 
 Then, in your research repo, run `/labloop <what you want to do>`.
 
