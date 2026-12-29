@@ -1,0 +1,36 @@
+# labloop
+
+A lightweight [Claude Code](https://claude.com/claude-code) skill for research and scientific software. Plans and
+code are each challenged by a fresh reviewer, and a short research log shows anyone where the work stands.
+
+1. **Research** primary sources, when unsure how the field does it
+2. **Plan**, then adversarial review, then **you approve**
+3. **Implement**: a worker agent codes, runs the acceptance checks and commits
+4. **Review the diff**, and the worker fixes confirmed findings
+5. **Close**: record the result, including negative ones
+
+Each review runs once, with a second round only when needed.
+
+## Install
+
+```bash
+git clone https://github.com/tingtmu/labloop ~/.claude/skills/labloop
+```
+
+Then, in your research repo, run `/labloop <what you want to do>`.
+
+## Files it keeps in your repo
+
+| File | Holds |
+|---|---|
+| `LOG.md` | Research log: question, answer so far, next step, and dated findings, decisions, dead ends and corrections |
+| `ROADMAP.md` | Goals and plan status |
+| `GLOSSARY.md` | Shared vocabulary |
+| `plan/NNN-slug.md` | One plan per unit of work, with its reviews and result |
+| `research/<topic>.md` | Notes from primary sources, with links |
+
+The log is a readable record, not a compliance-grade audit trail.
+
+## License
+
+MIT

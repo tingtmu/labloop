@@ -1,0 +1,103 @@
+---
+name: labloop
+description: Lightweight plan, review, implement, review workflow for research and scientific software, with a research log. Use when the user wants to plan or carry out a non-trivial analysis, pipeline, experiment or feature, or asks for labloop.
+---
+
+# Labloop
+
+You coordinate: write the plan, brief the subagents, judge findings, keep the records. A worker implements.
+
+| File | Holds |
+|---|---|
+| `ROADMAP.md` | Goals and plan status: now, next, done, dropped |
+| `GLOSSARY.md` | Shared vocabulary. Use its terms in code, docs and discussion; add a term once it is settled |
+| `LOG.md` | Research log: what happened and why |
+| `plan/NNN-slug.md` | One plan per unit of work |
+| `research/<topic>.md` | What primary sources say |
+
+Read the first three before starting. Create any file only when there is something to put in it. Work on a branch if
+the project does.
+
+**Fast path:** for a trivial change that cannot alter a result (typo, formatting, rename), just do it, check it and
+commit.
+
+## 1. Research, when unsure
+
+If you don't know how experts in the field do this, find out before planning. Read primary sources (papers,
+official docs, standards, source code) and save the answer to `research/<topic>.md` with a link for each claim.
+Mark anything you could not verify. Never invent a citation.
+
+## 2. Plan
+
+Ask the user what only they can decide; where a sensible default exists, use it and say so in the plan. Then write
+`plan/NNN-slug.md` and add it to `ROADMAP.md`:
+
+- **Goal** and what is out of scope
+- **Approach**, with key choices and why; link `research/`
+- **Steps**
+- **Acceptance checks**: commands to run and the result expected
+- **Status**: draft, approved, done or dropped
+
+If the work produces a finding, also fix these before seeing results:
+
+- **Question** or hypothesis, and what result would count against it
+- **Data**: source, version, exclusions
+- **Method**: assumptions, statistics, and how it will be reproduced (seed, environment)
+
+While planning, inspect the data's structure but not the relationship under test. Record any result already seen.
+
+Get the plan reviewed (see Review), revise it, then **stop for the user's approval**. If the request itself conflicts
+with sound method, say so here. Once approved, commit the plan with its research notes and `ROADMAP.md`.
+
+## 3. Implement
+
+Give a worker subagent (the session's model is fine) the plan path. It follows the plan, runs every acceptance check, commits in small logical
+commits, and reports the real output, including failures. It never edits raw data, or weakens a check to pass.
+If the plan turns out to be wrong, it stops and reports. A change to goal, method or scope goes back to the user.
+
+## 4. Review the diff
+
+Review the full diff against the plan. Send confirmed findings to the same worker to fix, commit and re-run the
+checks.
+
+## 5. Close
+
+Add a **Result** to the plan, with null and negative results stated as plainly as positive ones. Set its status,
+update `ROADMAP.md` and `LOG.md`, and commit. Tell the user the outcome and anything still open.
+
+## Review
+
+Use a fresh subagent with the model set to Opus. Give it the paths and the diff range, not your reasoning. Ask it to
+refute the work, not improve its style:
+
+- **Plan**: wrong question, unsupported assumption, unsuitable method, missing check, simpler option
+- **Diff**: bugs, departures from the plan, checks that prove nothing, data leakage, wrong statistics or units,
+  results that cannot be reproduced, claims stronger than the evidence
+
+Each finding needs a location, evidence and a consequence. "No findings" is a valid answer.
+
+Check each finding yourself; confirm it or reject it with a reason. Run a second round only if fixing a confirmed
+finding changed the approach or a result. **Never run a third**: take what is unresolved to the user. Record the
+model the reviewer reports, its findings and verdicts under **Review** in the plan.
+
+## Research log
+
+`LOG.md` must make sense in 30 seconds to someone who was not there:
+
+    # Research log
+
+    **Question:** <what we are trying to learn>
+
+    **So far:** <best current answer, and how sure we are>
+
+    **Next:** <the one next step>
+
+    | Date | Type | What happened and why | Link |
+    |---|---|---|---|
+    | YYYY-MM-DD | Finding | <one plain sentence, with the key number> | [plan 003](plan/003-slug.md) |
+
+Types: **Finding**, **Decision**, **Dead end**, **Correction**. Newest row first, one sentence per row; detail
+belongs in the link. Log only what changes what a reader would believe or do, not routine activity.
+
+Rewrite the top three lines whenever they go stale. Never edit an old row: add a Correction. Leave out secrets and
+identifiable participant data.
