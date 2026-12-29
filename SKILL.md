@@ -21,39 +21,42 @@ the project does.
 **Fast path:** for a trivial change that cannot alter a result (typo, formatting, rename), just do it, check it and
 commit.
 
-## 1. Research, when unsure
+## 1. Research (optional)
 
-If you don't know how experts in the field do this, find out before planning. Read primary sources (papers,
-official docs, standards, source code) and save the answer to `research/<topic>.md` with a link for each claim.
-Mark anything you could not verify. Never invent a citation.
+Skip this unless you are unsure how experts in the field do this. If so, find out before planning: read primary
+sources (papers, official docs, standards, source code) and save the answer to `research/<topic>.md` with a link for
+each claim. Mark anything you could not verify. Never invent a citation.
 
 ## 2. Plan
 
-Ask the user what only they can decide; where a sensible default exists, use it and say so in the plan. Then write
-`plan/NNN-slug.md` and add it to `ROADMAP.md`:
+Enter plan mode. Ask the user the 2-4 questions whose answers would change the goal, method or conclusion, each with
+options and your recommendation. Choose sensible defaults for the rest. Then draft the plan, one page if possible:
 
-- **Goal** and what is out of scope
-- **Approach**, with key choices and why; link `research/`
-- **Steps**
-- **Acceptance checks**: commands to run and the result expected
-- **Status**: draft, approved, done or dropped
+- **Goal**, and what is out of scope
+- **Decisions**: question, options, choice and why; mark your own defaults
+- **Steps**; link `research/`
+- **Acceptance checks**: commands and expected results
 
 If the work produces a finding, also fix these before seeing results:
 
-- **Question** or hypothesis, and what result would count against it
+- **Question**, and what result would count against it
 - **Data**: source, version, exclusions
-- **Method**: assumptions, statistics, and how it will be reproduced (seed, environment)
+- **Method**: assumptions, statistics, seed, environment
 
-While planning, inspect the data's structure but not the relationship under test. Record any result already seen.
+Inspect the data's structure, not the relationship under test. Record any result already seen.
 
-Get the plan reviewed (see Review), revise it, then **stop for the user's approval**. If the request itself conflicts
-with sound method, say so here. Once approved, commit the plan with its research notes and `ROADMAP.md`.
+Get the draft reviewed (see Review), revise it, tell the user if their request conflicts with sound method, then exit
+plan mode for **the user's approval**. Without plan mode, stop and ask for it.
+
+**Once approved, before any code:** copy the plan to `plan/NNN-slug.md` with **Status**: approved (later done or
+dropped), add it to `ROADMAP.md`, log the decisions that shape the conclusion in `LOG.md`, and commit.
 
 ## 3. Implement
 
-Give a worker subagent (the session's model is fine) the plan path. It follows the plan, runs every acceptance check, commits in small logical
-commits, and reports the real output, including failures. It never edits raw data, or weakens a check to pass.
-If the plan turns out to be wrong, it stops and reports. A change to goal, method or scope goes back to the user.
+Give a worker subagent, with the model set to Sonnet, the plan path. It follows the plan, runs every acceptance
+check, commits in small logical commits, and reports the real output, including failures. It never edits raw data, or
+weakens a check to pass. If the plan turns out to be wrong, it stops and reports. A change to goal, method or scope
+goes back to the user.
 
 ## 4. Review the diff
 

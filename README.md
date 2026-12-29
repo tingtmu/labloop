@@ -3,8 +3,9 @@
 A lightweight [Claude Code](https://claude.com/claude-code) skill for research and scientific software. Plans and
 code are each challenged by a fresh reviewer, and a short research log shows anyone where the work stands.
 
-1. **Research** primary sources, when unsure how the field does it
-2. **Plan**, then adversarial review, then **you approve**
+1. **Research** (optional): read primary sources, only when unsure how the field does it
+2. **Plan** in plan mode: Claude asks you the key questions, a reviewer challenges the plan, **you approve**, and the
+   plan is copied into your repo
 3. **Implement**: a worker agent codes, runs the acceptance checks and commits
 4. **Review the diff**, and the worker fixes confirmed findings
 5. **Close**: record the result, including negative ones
