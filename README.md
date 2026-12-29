@@ -4,8 +4,7 @@ A lightweight [Claude Code](https://claude.com/claude-code) skill for research a
 code are each challenged by a fresh reviewer, and a short research log shows anyone where the work stands.
 
 1. **Research** (optional): read primary sources, only when unsure how the field does it
-2. **Plan** in plan mode: Claude asks you the key questions, a reviewer challenges the plan, **you approve**, and the
-   plan is copied into your repo
+2. **Plan**: Claude asks you the key questions, a reviewer challenges the written plan, and **you approve**
 3. **Implement**: a worker agent codes, runs the acceptance checks and commits
 4. **Review the diff**, and the worker fixes confirmed findings
 5. **Close**: record the result, including negative ones
@@ -24,13 +23,13 @@ Then, in your research repo, run `/labloop <what you want to do>`.
 
 | File | Holds |
 |---|---|
-| `LOG.md` | Research log: question, answer so far, next step, and dated findings, decisions, dead ends and corrections |
-| `ROADMAP.md` | Goals and plan status |
+| `ROADMAP.md` | Start here: goals, and each plan's status, answer and links |
 | `GLOSSARY.md` | Shared vocabulary |
 | `plan/NNN-slug.md` | One plan per unit of work, with its reviews and result |
+| `log/NNN-slug-log.md` | One short log per plan: question, answer so far, next step, and dated findings, decisions, dead ends and corrections |
 | `research/<topic>.md` | Notes from primary sources, with links |
 
-The log is a readable record, not a compliance-grade audit trail.
+The logs are a readable record, not a compliance-grade audit trail.
 
 ## License
 

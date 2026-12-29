@@ -9,14 +9,14 @@ You coordinate: write the plan, brief the subagents, judge findings, keep the re
 
 | File | Holds |
 |---|---|
-| `ROADMAP.md` | Goals and plan status: now, next, done, dropped |
+| `ROADMAP.md` | Goals, and each plan's status, one-line answer and links to its plan and log |
 | `GLOSSARY.md` | Shared vocabulary. Use its terms in code, docs and discussion; add a term once it is settled |
-| `LOG.md` | Research log: what happened and why |
 | `plan/NNN-slug.md` | One plan per unit of work |
+| `log/NNN-slug-log.md` | Research log for that plan, same number and slug: what happened and why |
 | `research/<topic>.md` | What primary sources say |
 
-Read the first three before starting. Create any file only when there is something to put in it. Work on a branch if
-the project does.
+Read `ROADMAP.md`, `GLOSSARY.md` and any related logs before starting. Create any file only when there is something to
+put in it. Work on a branch if the project does.
 
 **Fast path:** for a trivial change that cannot alter a result (typo, formatting, rename), just do it, check it and
 commit.
@@ -29,9 +29,10 @@ each claim. Mark anything you could not verify. Never invent a citation.
 
 ## 2. Plan
 
-Enter plan mode. Ask the user the 2-4 questions whose answers would change the goal, method or conclusion, each with
-options and your recommendation. Choose sensible defaults for the rest. Then draft the plan:
+Ask the user the 2-4 questions whose answers would change the goal, method or conclusion, each with options and your
+recommendation. Choose sensible defaults for the rest. Then write `plan/NNN-slug.md`:
 
+- **Status**: draft, approved, done or dropped
 - **Goal**, and what is out of scope
 - **Decisions**: question, options, choice and why; mark your own defaults
 - **Steps**; link `research/`
@@ -46,11 +47,10 @@ If the work produces a finding, also fix these before seeing results:
 Inspect the data's structure, not the relationship under test. Record any result already seen.
 
 Get the draft reviewed (see Review) and revise it. Ask the user anything the review raised that only they can answer,
-and tell them if their request conflicts with sound method. Then exit plan mode for **the user's approval**. Without
-plan mode, stop and ask for it.
+and tell them if their request conflicts with sound method. Then **stop for the user's approval**.
 
-**Once approved, before any code:** copy the plan to `plan/NNN-slug.md` with **Status**: approved (later done or
-dropped), add it to `ROADMAP.md`, log the decisions that shape the conclusion in `LOG.md`, and commit.
+**Once approved, before any code:** set the status, add the plan to `ROADMAP.md`, start its log with the decisions that
+shape the conclusion, and commit.
 
 ## 3. Implement
 
@@ -61,18 +61,18 @@ goes back to the user.
 
 ## 4. Review the diff
 
-Review everything from the plan commit to HEAD against the plan, whoever wrote it. Send confirmed findings to the same worker to fix, commit and re-run the
-checks.
+Review everything from the plan commit to HEAD against the plan, whoever wrote it. Send confirmed findings to the same
+worker to fix, commit and re-run the checks.
 
 ## 5. Close
 
 Add a **Result** to the plan, with null and negative results stated as plainly as positive ones. Set its status,
-update `ROADMAP.md` and `LOG.md`, and commit. Tell the user the outcome and anything still open.
+update its log and `ROADMAP.md`, and commit. Tell the user the outcome and anything still open.
 
 ## Review
 
-Use a fresh subagent with the model set to Opus. Give it the user's request and answers, the paths and the
-diff range, but not your reasoning. Ask it to refute the work, not improve its style:
+Use a fresh subagent with the model set to Opus. Give it the user's request and answers, the paths and the diff
+range, but not your reasoning. Ask it to refute the work, not improve its style:
 
 - **Plan**: wrong question, unsupported assumption, unsuitable method, missing check, simpler option
 - **Diff**: bugs, departures from the plan, checks that prove nothing, data leakage, wrong statistics or units,
@@ -81,16 +81,16 @@ diff range, but not your reasoning. Ask it to refute the work, not improve its s
 Each finding needs a location, evidence and a consequence. "No findings" is a valid answer.
 
 Check each finding yourself; confirm it or reject it with a reason. Run a second round only if fixing a confirmed
-finding changed the approach or a result. **Never run a third**: if round 2 confirms another problem, stop and take
-it to the user. Record the models used, findings and verdicts under **Review** in the plan.
+finding changed the approach or a result. **Never run a third**: if round 2 confirms another problem, decide
+yourself how to resolve it, re-run the checks, and tell the user at the end. Record the models used, findings and verdicts under **Review** in the plan.
 
 ## Research log
 
-`LOG.md` must make sense in 30 seconds to someone who was not there:
+One log per plan. It must make sense in 30 seconds to someone who was not there:
 
-    # Research log
+    # Log 003: <short title>
 
-    **Question:** <what we are trying to learn>
+    **Question:** <what this plan is trying to learn or build>
 
     **So far:** <best current answer, and how sure we are>
 
@@ -98,10 +98,10 @@ it to the user. Record the models used, findings and verdicts under **Review** i
 
     | Date | Type | What happened and why | Link |
     |---|---|---|---|
-    | YYYY-MM-DD | Finding | <one plain sentence, with the key number> | [plan 003](plan/003-slug.md) |
+    | YYYY-MM-DD | Finding | <one plain sentence, with the key number> | [plan 003](../plan/003-slug.md) |
 
 Types: **Finding**, **Decision**, **Dead end**, **Correction**. Newest row first, one sentence per row; detail
 belongs in the link. Log only what changes what a reader would believe or do, not routine activity.
 
-Rewrite the top three lines whenever they go stale. Never edit an old row: add a Correction, also for any
-wrong result that was committed. Leave out secrets and identifiable participant data.
+Rewrite the top three lines whenever they go stale. Never edit an old row: add a Correction, also for any wrong
+result that was committed. Leave out secrets and identifiable participant data.
