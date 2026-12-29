@@ -30,7 +30,7 @@ each claim. Mark anything you could not verify. Never invent a citation.
 ## 2. Plan
 
 Enter plan mode. Ask the user the 2-4 questions whose answers would change the goal, method or conclusion, each with
-options and your recommendation. Choose sensible defaults for the rest. Then draft the plan, one page if possible:
+options and your recommendation. Choose sensible defaults for the rest. Then draft the plan:
 
 - **Goal**, and what is out of scope
 - **Decisions**: question, options, choice and why; mark your own defaults
@@ -45,8 +45,9 @@ If the work produces a finding, also fix these before seeing results:
 
 Inspect the data's structure, not the relationship under test. Record any result already seen.
 
-Get the draft reviewed (see Review), revise it, tell the user if their request conflicts with sound method, then exit
-plan mode for **the user's approval**. Without plan mode, stop and ask for it.
+Get the draft reviewed (see Review) and revise it. Ask the user anything the review raised that only they can answer,
+and tell them if their request conflicts with sound method. Then exit plan mode for **the user's approval**. Without
+plan mode, stop and ask for it.
 
 **Once approved, before any code:** copy the plan to `plan/NNN-slug.md` with **Status**: approved (later done or
 dropped), add it to `ROADMAP.md`, log the decisions that shape the conclusion in `LOG.md`, and commit.
@@ -60,7 +61,7 @@ goes back to the user.
 
 ## 4. Review the diff
 
-Review the full diff against the plan. Send confirmed findings to the same worker to fix, commit and re-run the
+Review everything from the plan commit to HEAD against the plan, whoever wrote it. Send confirmed findings to the same worker to fix, commit and re-run the
 checks.
 
 ## 5. Close
@@ -70,8 +71,8 @@ update `ROADMAP.md` and `LOG.md`, and commit. Tell the user the outcome and anyt
 
 ## Review
 
-Use a fresh subagent with the model set to Opus. Give it the paths and the diff range, not your reasoning. Ask it to
-refute the work, not improve its style:
+Use a fresh subagent with the model set to Opus. Give it the user's request and answers, the paths and the
+diff range, but not your reasoning. Ask it to refute the work, not improve its style:
 
 - **Plan**: wrong question, unsupported assumption, unsuitable method, missing check, simpler option
 - **Diff**: bugs, departures from the plan, checks that prove nothing, data leakage, wrong statistics or units,
@@ -80,8 +81,8 @@ refute the work, not improve its style:
 Each finding needs a location, evidence and a consequence. "No findings" is a valid answer.
 
 Check each finding yourself; confirm it or reject it with a reason. Run a second round only if fixing a confirmed
-finding changed the approach or a result. **Never run a third**: take what is unresolved to the user. Record the
-model the reviewer reports, its findings and verdicts under **Review** in the plan.
+finding changed the approach or a result. **Never run a third**: if round 2 confirms another problem, stop and take
+it to the user. Record the models used, findings and verdicts under **Review** in the plan.
 
 ## Research log
 
@@ -102,5 +103,5 @@ model the reviewer reports, its findings and verdicts under **Review** in the pl
 Types: **Finding**, **Decision**, **Dead end**, **Correction**. Newest row first, one sentence per row; detail
 belongs in the link. Log only what changes what a reader would believe or do, not routine activity.
 
-Rewrite the top three lines whenever they go stale. Never edit an old row: add a Correction. Leave out secrets and
-identifiable participant data.
+Rewrite the top three lines whenever they go stale. Never edit an old row: add a Correction, also for any
+wrong result that was committed. Leave out secrets and identifiable participant data.
