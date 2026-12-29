@@ -32,7 +32,7 @@ each claim. Mark anything you could not verify. Never invent a citation.
 Ask the user the 2-4 questions whose answers would change the goal, method or conclusion, each with options and your
 recommendation. Choose sensible defaults for the rest. Then write `plan/NNN-slug.md`:
 
-- **Status**: draft, approved, done or dropped
+- **Status**: draft, active, done or dropped
 - **Goal**, and what is out of scope
 - **Decisions**: question, options, choice and why; mark your own defaults
 - **Steps**; link `research/`
@@ -46,11 +46,11 @@ If the work produces a finding, also fix these before seeing results:
 
 Inspect the data's structure, not the relationship under test. Record any result already seen.
 
-Get the draft reviewed (see Review) and revise it. Ask the user anything the review raised that only they can answer,
-and tell them if their request conflicts with sound method. Then **stop for the user's approval**.
+Get the draft reviewed (see Review) and revise it. Settle what the review raises yourself, and mark it as your default.
+If the user's request conflicts with sound method, use the sound method and tell them.
 
-**Once approved, before any code:** set the status, add the plan to `ROADMAP.md`, start its log with the decisions that
-shape the conclusion, and commit.
+**Before any code:** set the plan to active, add it to `ROADMAP.md`, start its log with the decisions that shape the
+conclusion, and commit. Give the user a short summary with the plan's path, then continue without waiting.
 
 ## 3. Implement
 
@@ -81,8 +81,9 @@ range, but not your reasoning. Ask it to refute the work, not improve its style:
 Each finding needs a location, evidence and a consequence. "No findings" is a valid answer.
 
 Check each finding yourself; confirm it or reject it with a reason. Run a second round only if fixing a confirmed
-finding changed the approach or a result. **Never run a third**: if round 2 confirms another problem, decide
-yourself how to resolve it, re-run the checks, and tell the user at the end. Record the models used, findings and verdicts under **Review** in the plan.
+finding changed the approach or a result. **Never run a third**: if round 2 confirms another problem, decide yourself
+how to resolve it, re-run the checks, and tell the user at the end. Record the models used, findings and verdicts under
+**Review** in the plan.
 
 ## Research log
 
