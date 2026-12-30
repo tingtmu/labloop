@@ -4,10 +4,11 @@ A lightweight [Claude Code](https://claude.com/claude-code) skill for research a
 code are each challenged by a fresh reviewer, and a short research log shows anyone where the work stands.
 
 1. **Research** (optional): read primary sources, only when unsure how the field does it
-2. **Plan**: Claude asks you the key questions, writes the plan, and a reviewer challenges it
+2. **Plan**: Claude asks you up to 4 key questions, writes the plan, and a reviewer challenges it. Work then continues
+   without waiting, unless your goal, scope or chosen method needs to change
 3. **Implement**: a worker agent codes, runs the acceptance checks and commits
-4. **Review the diff**, and the worker fixes confirmed findings
-5. **Close**: record the result, including negative ones
+4. **Review the diff and the drafted conclusion**, and the worker fixes confirmed findings
+5. **Close**: finalize the result, including negative ones
 
 Each review runs once, with a second round only when needed.
 

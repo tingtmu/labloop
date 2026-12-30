@@ -29,8 +29,9 @@ each claim. Mark anything you could not verify. Never invent a citation.
 
 ## 2. Plan
 
-Ask the user the 2-4 questions whose answers would change the goal, method or conclusion, each with options and your
-recommendation. Choose sensible defaults for the rest. Then write `plan/NNN-slug.md`:
+Ask the user up to 4 questions, only where the answer would change the goal, method or conclusion, each with options and
+your recommendation. If the request already settles these, ask none. Choose sensible defaults for the rest. Then write
+`plan/NNN-slug.md`:
 
 - **Status**: draft, active, done or dropped
 - **Goal**, and what is out of scope
@@ -47,27 +48,33 @@ If the work produces a finding, also fix these before seeing results:
 Inspect the data's structure, not the relationship under test. Record any result already seen.
 
 Get the draft reviewed (see Review) and revise it. Settle what the review raises yourself, and mark it as your default.
-If the user's request conflicts with sound method, use the sound method and tell them.
+
+**When to ask first:** at any stage, if the goal, the scope or a method the user explicitly chose needs to change, stop,
+explain the problem, recommend a fix and wait for their answer. Defaults you chose yourself you may change; record why.
 
 **Before any code:** set the plan to active, add it to `ROADMAP.md`, start its log with the decisions that shape the
 conclusion, and commit. Give the user a short summary with the plan's path, then continue without waiting.
 
 ## 3. Implement
 
-Give a worker subagent, with the model set to Sonnet, the plan path. It follows the plan, runs every acceptance
-check, commits in small logical commits, and reports the real output, including failures. It never edits raw data, or
-weakens a check to pass. If the plan turns out to be wrong, it stops and reports. A change to goal, method or scope
-goes back to the user.
+Give a worker subagent, with the model set to Sonnet, the plan path. It follows the plan, runs every acceptance check,
+commits in small logical commits, and reports the real output, including failures. It never edits raw data, or weakens
+a check to pass. If the plan turns out to be wrong, it stops and reports to you; revise the plan, asking the user
+first where the rule above requires it.
 
-## 4. Review the diff
+## 4. Review the diff and the conclusion
 
-Review everything from the plan commit to HEAD against the plan, whoever wrote it. Send confirmed findings to the same
-worker to fix, commit and re-run the checks.
+Draft the plan's **Result** and the log's "So far" from the worker's real output, with null and negative results stated
+as plainly as positive ones, and commit. The conclusion is what readers will rely on, so it gets reviewed too.
+
+Review everything from the plan commit to HEAD against the plan, whoever wrote it, including whether the evidence
+supports the Result. Send confirmed findings to the same worker to fix, commit and re-run the checks. If a fix changes
+a result, update the Result before the second round.
 
 ## 5. Close
 
-Add a **Result** to the plan, with null and negative results stated as plainly as positive ones. Set its status,
-update its log and `ROADMAP.md`, and commit. Tell the user the outcome and anything still open.
+Finalize the **Result** without adding claims the review did not see. Set the plan's status, update its log and
+`ROADMAP.md`, and commit. Tell the user the outcome and anything still open.
 
 ## Review
 
@@ -82,8 +89,8 @@ Each finding needs a location, evidence and a consequence. "No findings" is a va
 
 Check each finding yourself; confirm it or reject it with a reason. Run a second round only if fixing a confirmed
 finding changed the approach or a result. **Never run a third**: if round 2 confirms another problem, decide yourself
-how to resolve it, re-run the checks, and tell the user at the end. Record the models used, findings and verdicts under
-**Review** in the plan.
+how to resolve it (asking first where required), re-run the checks, and tell the user at the end. Record the models
+used, findings and verdicts under **Review** in the plan.
 
 ## Research log
 
