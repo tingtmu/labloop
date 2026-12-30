@@ -1,6 +1,6 @@
 ---
 name: labloop
-description: Lightweight plan, review, implement, review workflow for research and scientific software, with a research log. Use when the user wants to plan or carry out a non-trivial analysis, pipeline, experiment or feature, or asks for labloop.
+description: Lightweight plan, review, implement, review workflow for research and scientific software, with a research log. Use when the user wants to plan or carry out a non-trivial analysis, pipeline, experiment or feature, or asks for labloop. Not for routine bug fixes, quick exploration or questions.
 ---
 
 # Labloop
@@ -15,7 +15,8 @@ You coordinate: write the plan, brief the subagents, judge findings, keep the re
 | `log/NNN-slug-log.md` | Research log for that plan, same number and slug: what happened and why |
 | `research/<topic>.md` | What primary sources say |
 
-Read `ROADMAP.md`, `GLOSSARY.md` and any related logs before starting. Create any file only when there is something to
+Read `ROADMAP.md`, `GLOSSARY.md` and any related logs before starting. Check `git status` and keep unrelated changes
+out of your commits. If an active plan covers this work, resume it. Create any file only when there is something to
 put in it. Work on a branch if the project does.
 
 **Fast path:** for a trivial change that cannot alter a result (typo, formatting, rename), just do it, check it and
@@ -68,8 +69,8 @@ Draft the plan's **Result** and the log's "So far" from the worker's real output
 as plainly as positive ones, and commit. The conclusion is what readers will rely on, so it gets reviewed too.
 
 Review everything from the plan commit to HEAD against the plan, whoever wrote it, including whether the evidence
-supports the Result. Send confirmed findings to the same worker to fix, commit and re-run the checks. If a fix changes
-a result, update the Result before the second round.
+supports the Result. Send confirmed findings to the same worker to fix and commit. Then read the fix diff and re-run
+the affected checks yourself. If a fix changes a result, update the Result before the second round.
 
 ## 5. Close
 
@@ -88,9 +89,9 @@ range, but not your reasoning. Ask it to refute the work, not improve its style:
 Each finding needs a location, evidence and a consequence. "No findings" is a valid answer.
 
 Check each finding yourself; confirm it or reject it with a reason. Run a second round only if fixing a confirmed
-finding changed the approach or a result. **Never run a third**: if round 2 confirms another problem, decide yourself
-how to resolve it (asking first where required), re-run the checks, and tell the user at the end. Record the models
-used, findings and verdicts under **Review** in the plan.
+finding changed the approach or a result, and limit it to the fixes and the claims they affect. **Never run a third**:
+if round 2 confirms another problem, decide yourself how to resolve it (asking first where required), re-run the
+checks, and tell the user at the end. Record the models used, findings and verdicts under **Review** in the plan.
 
 ## Research log
 
